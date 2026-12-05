@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCN – Sports and Culture Network | Maquette de refonte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fm:"Poppins",system-ui,sans-serif;--hh:calc(63px + env(safe-area-inset-top,0px));--bh:52px;--bl:#2354a1;--k:#161b24;--ink:#1b2230;--mut:#5d6877;--line:#e5e9ef;--bg2:#f4f6f9;--rd:#c8202b;--dk:#0b1424;--fd:"Marcellus",Georgia,serif;--fs:"Poppins",system-ui,sans-serif;--fb:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;padding-top:var(--hh);background:#fff;color:var(--ink);font:400 1.0625rem/1.65 var(--fb);-webkit-font-smoothing:antialiased}
+body:not(.ready),body.mo{overflow:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bl);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(16px,4vw,40px)}
+/* logo */
+.lg{display:block;overflow:visible}
+.lg .st{fill:none;stroke:var(--c);stroke-width:5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.lg.sm .st{stroke-width:14}.lg .fl{fill:var(--c)}.lg .gl{fill:#fff}#wm,body.mo .hd{--k:#22345a}#wm .fl.k,body.mo .hd .fl.k{stroke:#8da8dc;stroke-width:3}body.mo .hd .fl.k{stroke-width:9}
+.k{--c:var(--k)}.b{--c:var(--bl)}.sh{transform:translateX(1400px)}
+.lg.run .st{animation:dr 1.3s var(--d) cubic-bezier(.5,0,.2,1) both}
+.lg.run .fl{animation:fi .8s var(--d) both}
+.lg.run .gl{animation:fi .5s 2.3s both,gw 1.3s 3s ease-in-out 2}
+.lg.run .sh{animation:sw 1.4s 2.6s ease-in-out both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fi{from{opacity:0}}
+@keyframes gw{50%{filter:drop-shadow(0 0 7px #fff) brightness(1.5)}}
+@keyframes sw{from{transform:translateX(0) skewX(-18deg)}to{transform:translateX(1400px) skewX(-18deg)}}
+/* démarrage */
+.pl{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+body.ready .pl{transform:translateY(-100%)}
+.pl .lg{width:min(74vw,440px)}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) clamp(16px,4vw,40px) 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .5s,color .5s,border-color .5s}
+.hd{width:96px}.hr{display:flex;align-items:center;gap:22px}
+.dt{display:none;font-size:.85rem;color:var(--mut);text-transform:capitalize}
+#mb{display:flex;align-items:center;gap:12px;height:42px;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase}
+.ic{width:28px;height:12px;position:relative}
+.ic i{position:absolute;right:0;height:1.5px;background:currentColor;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .4s}
+.ic i:first-child{top:0;width:28px}.ic i:last-child{bottom:0;width:18px}
+body.mo header{background:none;color:#fff;border-color:transparent;backdrop-filter:none}
+
+body.mo .ic i:first-child{top:5px;transform:rotate(25deg)}body.mo .ic i:last-child{bottom:5px;width:28px;transform:rotate(-25deg)}
+/* menu plein écran */
+#mn{position:fixed;inset:0;z-index:50;background:var(--dk);color:#eef2f8;clip-path:circle(0 at calc(100% - 56px) 34px);transition:clip-path 1s cubic-bezier(.77,0,.18,1),visibility 0s 1s;visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(24px,7vw,100px) 36px;overflow-x:hidden;overflow-y:auto}
+body.mo #mn{clip-path:circle(150% at calc(100% - 56px) 34px);visibility:visible;transition-delay:0s}
+#mn ul{list-style:none;margin:0;padding:0;position:relative}#mn li{overflow:hidden}
+#mn li>a{display:inline-block;font:600 clamp(1.6rem,7vw,3rem)/1.25 var(--fm);text-transform:uppercase;letter-spacing:.04em;transform:translateY(115%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i)*.06s),color .3s}
+body.mo #mn li>a{transform:none}#mn li>a:hover{color:#8fb1ea}
+.sb{display:inline-flex;flex-wrap:wrap;gap:4px 16px;margin-left:16px;font-size:.88rem;color:#9fb0c8;opacity:0;transition:opacity .8s .9s}body.mo .sb{opacity:1}.sb a:hover{color:#fff}
+.mi{position:relative;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.92rem;color:#a9b8cf;opacity:0;transition:opacity .8s 1s}body.mo .mi{opacity:1}.mi a:hover{color:#fff}
+/* navigation et flash */
+@keyframes mq{to{transform:translateX(-50%)}}
+/* publicités */
+.adw{display:flex;justify-content:center;margin:34px 0 22px}
+.ad{width:100%;display:grid;place-items:center;position:relative;background:repeating-linear-gradient(135deg,#f3f5f8 0 10px,#eceff4 10px 20px);border:1px solid var(--line);color:#7d8794;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.ad::before{content:"Publicité";position:absolute;top:-18px;left:0;font-size:.62rem;letter-spacing:.16em;color:#9aa3af}
+.ad::after{content:attr(data-m)}
+.lb{max-width:320px;height:100px}.bb,.rc{max-width:320px;height:250px}.sk{display:none}
+#fx{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;padding:0 12px 10px;pointer-events:none}body.home #fx{bottom:calc(46px + env(safe-area-inset-bottom,0px))}#fx>*{pointer-events:auto}
+#sm{position:relative;align-self:center;width:320px;height:50px;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+#sm::before{display:none}#xs{position:absolute;right:0;top:-24px;width:24px;height:24px;background:#fff;border:1px solid var(--line);line-height:1}
+body{padding-bottom:190px}
+/* cartes */
+.cd{display:block}
+.im{display:block;position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--g1),var(--g2));overflow:hidden;border-radius:6px}
+.im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.2),transparent 46%)}
+.im i{position:absolute;left:10px;top:10px;z-index:1;background:var(--bl);color:#fff;font-style:normal;font-weight:500;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px}
+.a{--g1:#2354a1;--g2:#0b1424}.b{--g1:#17325c;--g2:#3a6fc0}.c{--g1:#0b1424;--g2:#2c4b80}.d{--g1:#1c5d8a;--g2:#0b1424}
+.tx b{display:block;font:500 1.06rem/1.4 var(--fs);margin:12px 0 6px;transition:color .3s}.tx em{font-style:normal;font-size:.86rem;color:var(--mut)}
+.cd:hover b{color:var(--bl)}.cd:hover .im{filter:brightness(1.08)}
+.row{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}.row .im{aspect-ratio:1}.row .im i{display:none}.row b{margin-top:0;font-size:1.02rem}
+.big{position:relative;border-radius:10px;overflow:hidden}.big .im{aspect-ratio:4/3}
+.big .tx{position:absolute;inset:auto 0 0;padding:56px 18px 18px;background:linear-gradient(transparent,rgba(8,14,26,.9))}
+.big b{color:#fff;font-weight:600;font-size:clamp(1.3rem,4.4vw,2.1rem);line-height:1.25}.big em{color:#cdd6e4}
+.tk{display:none;position:fixed;left:0;right:0;bottom:0;z-index:48;height:calc(46px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);align-items:center;background:var(--dk);color:#fff;box-shadow:0 -6px 18px rgba(8,14,26,.25)}body.home .tk{display:flex}
+.tk b{flex:none;align-self:stretch;display:flex;align-items:center;background:var(--rd);font-weight:500;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;padding:0 14px}
+.tk b::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;margin-right:9px;animation:bl 1.2s infinite}@keyframes bl{50%{opacity:.25}}
+.tr{overflow:hidden;white-space:nowrap;flex:1}.tr div{display:inline-block;animation:mq 80s linear infinite}.tr a{font-size:1rem;line-height:46px}.tr em{font-style:normal;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#8fb1ea;margin:0 8px 0 28px}
+.hero{background:radial-gradient(120% 90% at 85% 0,#17335f 0,var(--dk) 62%);color:#fff;padding:22px 0 38px}.hg{display:grid;gap:22px}
+.hero .big .im{aspect-ratio:4/5}.hero .big .tx{padding-top:90px}
+.nx h2{font:400 1.05rem var(--fd);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:#8fb1ea}.nx>div{display:grid;gap:16px}
+.hero .tx b{color:#fff}.hero .tx em{color:#9fb0c8}.hero .cd:hover b{color:#8fb1ea}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rail>*{scroll-snap-align:start}
+.ev{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line)}.ev .tx b{margin:0 0 3px}
+.dy{text-align:center;font:400 .8rem/1.2 var(--fd);letter-spacing:.1em;text-transform:uppercase;color:var(--bl)}.dy b{display:block;font:400 2rem/1 var(--fd);color:var(--ink)}
+.mg{display:grid;gap:34px}.two{display:grid;gap:34px}.col{display:grid;gap:18px;align-content:start}
+.bk h2{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:400 1.05rem var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.bk h2::before{content:"";width:9px;height:9px;background:var(--bl)}.bk h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.g3{display:grid;gap:22px}.as{display:grid;gap:34px;justify-items:center;align-content:start}.as .bk{width:100%}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}ol li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line);font:500 .98rem/1.45 var(--fs)}
+ol li::before{content:counter(n);font:400 1.6rem/1 var(--fd);color:var(--bl)}ol a:hover{color:var(--bl)}
+/* annonceurs et pied */
+.an{background:var(--dk);color:#eef2f8;margin-top:50px;padding:clamp(44px,8vw,84px) 0}
+.an h2{font:400 clamp(1.6rem,4vw,2.6rem)/1.2 var(--fd);margin:0 0 14px;max-width:22ch}.an p{color:#b4c1d6;max-width:56ch;margin:0 0 22px}
+.an ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0}.an li{border:1px solid #2b3a55;border-radius:99px;padding:6px 16px;font-size:.88rem;color:#c9d5e8}
+.bt{position:relative;overflow:hidden;display:inline-block;padding:15px 30px;background:#fff;color:var(--dk);letter-spacing:.05em;isolation:isolate}
+.bt::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(35,84,161,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s}.bt:hover::after{transform:translateX(120%)}
+footer{padding:30px 0;font-size:.85rem;color:var(--mut)}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}footer a:hover{color:var(--bl)}
+@media(min-width:700px){.rail{grid-auto-columns:32%}.two{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+.hd{width:116px}.dt{display:block}.bn{justify-content:center}
+.lb{max-width:728px;height:90px}.bb{max-width:970px;height:250px}.rc{max-width:300px}.sk{display:grid;max-width:300px;height:600px}
+.ad::after{content:attr(data-d)}#sm{display:none}body{padding-bottom:120px}
+.hg{grid-template-columns:1.8fr 1fr}.hero .big .im{aspect-ratio:16/10}
+.mg{grid-template-columns:1fr 300px}.as{position:sticky;top:calc(var(--hh) + 14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bk h2 a{order:2;font:400 .72rem var(--fb);letter-spacing:.1em;color:var(--bl)}.bk h2::after{order:1}
+.ph{background:var(--dk);color:#fff;padding:30px 0 24px}.ph h1{font:400 clamp(2rem,7vw,3.6rem)/1.1 var(--fd);letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+.sub a{display:inline-block;margin:0 8px 8px 0;padding:6px 14px;border:1px solid #2b3a55;border-radius:99px;font-size:.84rem;color:#c9d5e8}.sub a.on{background:var(--bl);border-color:var(--bl);color:#fff}
+.lst{display:grid;gap:20px;align-content:start}.lst .row{grid-template-columns:132px 1fr;padding-bottom:20px;border-bottom:1px solid var(--line)}.lst .row .im{aspect-ratio:4/3}
+.art h1{font:600 clamp(1.55rem,4.6vw,2.4rem)/1.25 var(--fs);margin:12px 0 8px}.by{color:var(--mut);font-size:.88rem;margin:0 0 18px}
+.tg{display:inline-block;background:var(--bl);color:#fff;font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px}
+.hi{display:block;width:100%;aspect-ratio:16/10;margin-bottom:22px;object-fit:cover}
+.lead{font:400 1.12rem/1.75 var(--fs)}.note{background:var(--bg2);border-left:3px solid var(--bl);padding:14px 16px;font-size:.9rem;color:var(--mut)}
+.doc{max-width:780px;margin:34px auto}.doc h2{font:400 1.3rem var(--fd);margin:28px 0 8px}.doc p{margin:0 0 12px}.bt.dk{background:var(--dk);color:#fff}
+.fm{display:grid;gap:12px;margin-top:18px}.fc{border:1px solid var(--line);padding:16px;display:grid;gap:2px}.fc b{font-weight:500}.fc span{font:400 1.5rem var(--fd);color:var(--bl)}.fc em{font-style:normal;font-size:.85rem;color:var(--mut)}
+label{display:grid;gap:6px;margin-bottom:14px;font-size:.88rem;color:var(--mut)}input,textarea{font:inherit;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.soc{display:grid;gap:12px}.soc a{border:1px solid var(--line);padding:16px 18px;font:400 1.1rem var(--fd);display:flex;justify-content:space-between}.soc a:hover{border-color:var(--bl);color:var(--bl)}
+@media(min-width:700px){.fm{grid-template-columns:repeat(3,1fr)}.soc{grid-template-columns:1fr 1fr}.lst .row{grid-template-columns:200px 1fr}}
+
+::selection{background:#2354a1;color:#fff}.im img{transition:transform .9s}.cd:hover .im img{transform:scale(1.05)}
+#wm{position:absolute;left:50%;top:50%;width:min(150vw,1200px);transform:translate(-50%,-50%);opacity:.3;pointer-events:none}
+#wm svg{display:block;width:100%;height:auto}
+#wm path{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}#wm .s{stroke:#dfe8f7}#wm .c{stroke:#5c8de0}
+body.mo #wm path{animation:inf 9s cubic-bezier(.6,0,.3,1) infinite}body.mo #wm .c{animation-delay:.7s}
+@keyframes inf{0%{stroke-dashoffset:1}38%,62%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.cl{position:relative;margin:28px 0 0;max-width:640px;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#a9b8cf;line-height:2;opacity:0;transition:opacity .8s .7s}body.mo .cl{opacity:1}.cl a:hover{color:#fff}.cl i{font-style:normal;margin:0 10px;opacity:.5}
+#up{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(8,14,26,.28);opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}#up.on{opacity:1;transform:none}
+#up svg{display:block;width:100%;height:100%}#up .rg{fill:none;stroke:#e1e6ee;stroke-width:3}#up .rp{fill:none;stroke:var(--bl);stroke-width:3;stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;transform:rotate(-90deg);transform-origin:50% 50%}
+#up path{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.bcr{display:none;padding:11px clamp(16px,4vw,40px);font-size:.88rem;color:var(--mut);background:var(--bg2);border-bottom:1px solid var(--line);white-space:nowrap;overflow-x:auto}.bcr a:hover{color:var(--bl)}.bcr i{font-style:normal;margin:0 9px;opacity:.5}.bcr span{color:var(--ink)}
+</style>
+</head>
+<body class="home">
+<div class="pl" id="pl"><div id="plg"></div></div>
+<header><a href="#accueil" id="hlg" aria-label="SCN, accueil"></a><div class="hr"><span class="dt" id="dt"></span><button id="mb" aria-expanded="false" aria-controls="mn"><span>Menu</span><span class="ic"><i></i><i></i></span></button></div></header>
+<nav id="mn" aria-hidden="true" aria-label="Menu principal"><div id="wm"></div>
+<ul>
+<li style="--i:0"><a href="#accueil">Accueil</a></li>
+<li style="--i:1"><a href="#a-propos">À propos</a></li>
+<li style="--i:2"><a href="#communaute">Communauté</a></li>
+<li style="--i:3"><a href="#annoncer">Annoncer</a></li>
+<li style="--i:4"><a href="#contact">Contact</a></li></ul>
+<p class="cl" id="cg"></p>
+<div class="mi"><a href="https://www.facebook.com/share/1Cn17Kpoab/">Facebook</a><a href="https://www.instagram.com/sportsandculturenetwork">Instagram</a><a href="https://www.tiktok.com/@scn1170">TikTok</a><a href="https://whatsapp.com/channel/0029VaBLjZyJf05bKBdB1V0k">WhatsApp</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></div></nav>
+<nav class="bcr" id="cr" aria-label="Fil d’Ariane"></nav>
+<main id="pg"></main>
+<footer><div class="wrap"><span>© 2025-2026 SCN · Sport et culture camerounaise</span><span>Maquette de refonte par <a href="https://www.facebook.com/yannick.eyingangahkoa">Enky Design</a></span></div></footer>
+<div class="tk"><b>Urgent</b><div class="tr"><div id="tr"></div></div></div>
+<div id="fx"><button id="up" aria-label="Haut de page"><svg viewBox="0 0 48 48"><circle class="rg" cx="24" cy="24" r="21"/><circle class="rp" id="rp" cx="24" cy="24" r="21"/><path d="M24 33V15M15.5 23.5L24 15l8.5 8.5"/></svg></button>
+<div class="ad" id="sm" data-m="320×50 · Mobile collant"><button id="xs" aria-label="Fermer la publicité">×</button></div></div>
+<script>
+const L=[{"b":0,"o":"M92 48L74 57L61 67L53 76L45 89L39 108L38 127L39 128L39 135L41 143L46 155L52 164L65 177L75 184L93 193L121 203L167 214L183 221L195 233L197 238L197 250L191 261L187 265L179 270L168 273L149 273L138 270L132 267L119 255L114 246L109 226L28 231L28 237L29 238L29 243L32 256L36 267L43 281L55 297L69 309L87 318L115 325L122 325L123 326L130 326L131 327L152 327L153 328L180 327L181 326L188 326L189 325L194 325L195 324L200 324L208 322L225 316L235 311L248 302L261 289L268 279L277 259L280 246L280 236L281 235L280 218L277 206L270 191L258 176L248 168L233 159L231 159L216 152L194 145L187 144L171 139L149 135L132 130L126 127L120 121L117 112L120 103L128 95L138 91L159 91L171 95L181 103L188 115L191 126L208 126L209 125L226 125L227 124L270 122L271 121L271 116L270 115L269 106L267 102L266 96L259 81L251 70L236 57L218 48L196 42L183 41L182 40L172 40L171 39L141 39L140 40L129 40L128 41L114 42Z","g":"M107 232L109 233L109 236L110 237L112 245L116 253L130 268L129 270L122 266L110 253L106 242L106 233ZM202 158L203 157L211 157L212 158L221 159L222 160L230 162L238 166L247 172L259 184L266 194L273 211L273 216L272 217L268 213L262 203L255 195L255 194L241 180L226 170L218 166L216 166L211 163L204 161ZM192 47L193 46L202 46L203 47L207 47L208 48L215 49L230 56L241 64L251 75L256 84L258 86L264 102L264 105L262 106L259 103L247 85L242 80L242 79L229 67L220 61L206 54L204 54L199 51L197 51L193 49Z"},{"b":1,"o":"M469 39L468 40L461 40L440 45L434 48L429 49L411 58L391 72L373 90L356 115L345 141L345 144L342 152L341 162L340 163L340 170L339 171L339 196L340 197L340 204L341 205L341 210L344 223L350 240L357 254L373 277L389 293L402 303L415 311L441 322L457 326L469 327L470 328L498 328L499 327L505 327L506 326L511 326L524 323L541 317L557 309L568 302L577 295L585 286L542 243L538 245L527 254L515 260L502 264L488 265L487 266L471 265L470 264L462 263L451 259L437 251L417 231L408 215L404 203L403 192L402 191L402 175L407 154L414 140L424 127L438 115L455 106L476 101L499 102L516 107L532 116L541 124L543 124L586 80L575 70L564 62L537 48L513 41L501 40L500 39L487 39L486 38L482 39Z","g":"M413 235L415 234L420 241L426 247L437 255L454 263L471 267L472 269L471 270L461 270L460 269L455 269L454 268L451 268L450 267L445 266L435 261L427 255L421 249L414 239ZM466 44L469 42L474 42L475 41L495 41L496 42L510 43L511 44L515 44L516 45L523 46L524 47L535 50L538 52L540 52L556 60L568 68L574 74L574 75L573 76L571 76L557 69L555 69L542 63L540 63L524 57L521 57L517 55L514 55L513 54L510 54L505 52L501 52L496 50L492 50L491 49L485 49L484 48L479 48L478 47L472 47L471 46L468 46Z"},{"b":0,"o":"M466 147L464 149L465 154L477 161L478 164L483 167L483 170L485 170L487 172L487 174L499 186L506 198L509 208L508 209L493 185L488 180L484 179L476 173L467 164L466 161L461 155L457 155L455 156L452 164L453 177L457 192L465 206L471 212L477 215L488 218L500 217L505 215L508 212L509 209L513 210L518 202L519 188L517 181L510 168L500 158L486 149L475 146Z","g":"M480 183L483 183L489 186L495 192L500 201L500 204L501 205L501 208L499 210L497 209L483 194L479 187L479 184ZM490 153L498 157L507 166L511 172L514 178L515 184L516 185L516 189L517 190L517 193L516 194L514 191L514 188L513 187L512 182L510 179L510 177L508 175L507 172L501 164L489 154Z"},{"b":0,"o":"M639 39L638 40L638 327L639 328L716 328L718 327L718 174L720 172L729 184L730 187L823 327L825 328L902 328L904 327L904 40L903 39L824 39L824 192L822 196L818 192L815 186L764 110L763 107L737 69L736 66L717 39Z","g":"M710 180L713 180L716 183L716 283L715 285L712 287L710 287L709 286L709 181ZM899 45L902 48L902 239L897 243L895 241L895 47L897 45ZM700 43L717 43L719 45L729 60L730 63L740 77L741 80L752 96L751 98L733 78L733 77L716 58L716 57L708 49L701 46L699 44Z"}];
+const LAB={news:"News",culture:"Culture",sport:"Sport",interview:"Interview",podcast:"Podcast",lifestyle:"Lifestyle",opinion:"Opinion",events:"Events",cinema:"Cinéma",litterature:"Littérature",musique:"Musique",basketball:"Basketball",football:"Football","tous-les-sports":"Tous les sports"};
+const PA={cinema:"culture",litterature:"culture",musique:"culture",basketball:"sport",football:"sport","tous-les-sports":"sport"};
+const CH={culture:["cinema","litterature","musique"],sport:["basketball","football","tous-les-sports"]};
+const D=[
+["Culture","Achu à l’UNESCO : de l’héritage des Grassfields à l’industrie des dimanches Taro, le Cameroun célèbre un patrimoine qui se déguste et se vit","4 déc. 2026","a","culture news"],
+["News","Handball : après sa maternité, Paola Ebanga retrouve les terrains avec ambition","4 déc. 2026","b","news sport tous-les-sports"],
+["News","CAN féminine de handball 2026 : les Lionnes Indomptables enchaînent, Leaticia Ateba toujours impériale","3 déc. 2026","c","news sport tous-les-sports"],
+["News","Handball : Leslie Ayong, des Léopards de la RDC aux Lionnes indomptables du Cameroun","3 déc. 2026","d","news sport tous-les-sports"],
+["News","CAN féminine de handball 2026 : la RDC domine le Mali pour son entrée en lice","3 déc. 2026","a","news sport tous-les-sports"],
+["Football","Récompenses : les Lionnes domptent les CAF Awards","3 déc. 2026","b","sport football"],
+["Football","CAF Awards 2026 : le Maroc et le Cameroun à l’honneur, Hakimi et Chawinga au sommet du football africain","3 déc. 2026","c","sport football"],
+["Littérature","Djaïli Amadou Amal remporte le Prix du Roman Métis des Lecteurs 2026","3 déc. 2026","d","culture litterature"],
+["Basketball","Les anciennes gloires de la WBA réunissent 24 académies à Yaoundé pour la relève","2 déc. 2026","a","sport basketball"],
+["News","CAN féminine de handball 2026 : Leaticia Pétronie Ateba, le bras droit en or qui illumine l’entrée des Lionnes Indomptables","2 déc. 2026","b","news sport tous-les-sports"],
+["News","Volleyball : Port Volley-ball frappe fort à Brazzaville avec une victoire sans appel face à Renaissance de Mpila","2 déc. 2026","c","news sport tous-les-sports"],
+["Football","Période FIFA féminine de décembre : les Lionnes indomptables prolongent leur série d’invincibilité","1 déc. 2026","d","sport football"],
+["Cinéma","« La Maison du vent » du Camerounais Auguste Bernard Kouemo Yanghu remporte l’Étoile d’Or au Maroc","30 nov. 2026","a","culture cinema"],
+["Culture","Bande dessinée : l’illustrateur Arthur Bella attendu à la 11e édition du Bilili BD Festival au Congo","30 nov. 2026","b","culture"],
+["Littérature","Junior Haussin sacré au FEFLIC 2026 avec le Prix du meilleur roman","30 nov. 2026","c","culture litterature"],
+["Culture","Patrimoine camerounais : le ndop à l’honneur à Paris avec l’exposition « Filer le bleu pour raconter un monde »","27 nov. 2026","d","culture"],
+["Events","Exposition : le peuple Sawa à l’honneur en France à travers « MWAYE – LUMIÈRE »","16 nov. 2026","a","events culture"],
+["Events","NAF 2026 : Simon Touwe, une signature de l’humour camerounais attendue sur la scène de Fotouni","9 nov. 2026","b","events culture"],
+["Events","Balafon Music Awards 2026 : Cysoul et Sandrine Nnanga en tête, découvrez tous les nommés","6 nov. 2026","c","events culture musique"],
+["Lifestyle","Mode : Imane Ayissi fait sensation à Lagos et signe une collaboration avec Vlisco autour de « The Sun We Share »","10 nov. 2026","d","lifestyle culture"],
+["Lifestyle","Découverte : Kalu Putik, 14 ans, réinvente la mode avec des déchets","23 juin 2026","a","lifestyle culture"],
+["Lifestyle","People : Princesse Issie raconte son expérience de miss dans un livre","24 sept. 2025","b","lifestyle culture"],
+["Lifestyle","Mode : Djin Ayissi, alias Moan Yesus, reçoit la certification LVMH","30 juil. 2025","c","lifestyle"],
+["Opinion","Francis Bebey : 25 ans après, la marée ne retombe pas","29 mai 2026","d","opinion culture musique"],
+["Opinion","Saint-Valentin : 05 artistes qui parlent au cœur","14 févr. 2026","a","opinion culture musique"]];
+const U="https://sportsandculturenetwork.com/wp-content/uploads/";
+const IMG={0:"2026/12/WhatsApp-Image-2026-12-04-at-16.55.23.jpeg",1:"2026/12/WhatsApp-Image-2026-12-04-at-10.30.23-1.jpeg",2:"2026/12/WhatsApp-Image-2026-12-03-at-18.33.17-1.jpeg",3:"2026/12/WhatsApp-Image-2026-12-03-at-06.57.05-1.jpeg",5:"2026/12/WhatsApp-Image-2026-12-03-at-10.06.43.jpeg",6:"2026/12/WhatsApp-Image-2026-12-03-at-09.59.51.jpeg",7:"2026/12/WhatsApp-Image-2026-12-02-at-14.49.29-1-e1796221455716.jpeg",8:"2026/12/WhatsApp-Image-2026-12-02-at-12.36.01-2.jpeg",12:"2026/11/WhatsApp-Image-2026-11-30-at-13.32.06.jpeg"};
+const IG=n=>IMG[n]?`<img src="${U+IMG[n]}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+const $=i=>document.getElementById(i),B=document.body;
+const T=(n,t)=>{const d=D[n];return `<a href="#a${n}" class="cd ${t}"><span class="im ${d[3]}">${IG(n)}<i>${d[0]}</i></span><span class="tx"><b>${d[1]}</b><em>${d[2]}</em></span></a>`};
+const M=(f,r)=>T(f,'')+'<div class="col">'+r.map(i=>T(i,'row')).join('')+'</div>';
+const E=n=>{const d=D[n],p=d[2].split(' ');return `<a href="#a${n}" class="cd ev"><span class="dy"><b>${p[0]}</b>${p[1]}</span><span class="tx"><b>${d[1]}</b><em>${d[0]}</em></span></a>`};
+const AD=(c,d,m)=>`<div class="adw"><div class="ad ${c}" data-d="${d}" data-m="${m}"></div></div>`;
+const LB=AD('lb','728×90 · Leaderboard','320×100 · Mobile'),BB=AD('bb','970×250 · Billboard','300×250 · Mobile');
+const AS=`<aside class="as"><div class="ad rc" data-d="300×250 · Rectangle" data-m="300×250 · Rectangle"></div><section class="bk"><h2>Les plus lus</h2><ol>${[2,5,0,8,3].map(i=>`<li><a href="#a${i}">${D[i][1]}</a></li>`).join('')}</ol></section><div class="ad sk" data-d="300×600 · Demi-page" data-m=""></div></aside>`;
+const PH=(t,x)=>`<section class="ph"><div class="wrap"><h1>${t}</h1>${x||''}</div></section>`;
+const HD=(t,k)=>`<h2>${t}<a href="#${k}">Tout voir</a></h2>`;
+const ids=k=>D.map((d,i)=>d[4].split(' ').includes(k)?i:-1).filter(i=>i>=0);
+const sub=h=>{const p=PA[h]||h;return CH[p]?`<div class="sub">${[p,...CH[p]].map(k=>`<a href="#${k}" class="${k===h?'on':''}">${k===p?'Tout':LAB[k]}</a>`).join('')}</div>`:''};
+const home=()=>`<section class="hero"><div class="wrap hg"><div>${T(0,'big')}</div><div class="nx"><h2>À suivre</h2><div>${[1,2,3].map(i=>T(i,'row')).join('')}</div></div></div></section>
+<div class="wrap">${LB}<section class="bk">${HD('Sport','sport')}<div class="rail">${[6,8,2,1,3,5].map(i=>T(i,'')).join('')}</div></section>${BB}
+<div class="mg"><div><section class="bk">${HD('Culture','culture')}<div class="two">${M(12,[7,14,15])}</div></section>${LB}<section class="bk">${HD('Events','events')}${[16,17,18].map(E).join('')}</section></div>${AS}</div></div>`;
+const cat=k=>{const l=ids(k);return PH(LAB[k],sub(k))+`<div class="wrap">${LB}<div class="mg"><div class="lst">${l.map(i=>T(i,'row')).join('')||'<p class="note">Rubrique à alimenter : aucun article repris dans cette maquette.</p>'}</div>${AS}</div></div>`};
+const art=n=>{const d=D[n],r=d[4].split(' ')[0],rel=ids(r).filter(i=>i!==n).concat([1,2,3]).slice(0,3);
+return `<div class="wrap">${LB}<div class="mg"><article class="art"><span class="tg">${d[0]}</span><h1>${d[1]}</h1><p class="by">Par SCN REDACTION · ${d[2]}</p><div class="im ${d[3]} hi">${IG(n)}</div>
+<p class="lead">${n?'Le chapeau de l’article s’affichera ici.':'L’Achu, pâte de taro nappée de sauce jaune des Grassfields, est inscrit le 3 décembre 2026 au patrimoine culturel immatériel de l’UNESCO. Retour sur un plat devenu rendez-vous économique et festif avec les « Dimanches Taro ».'}</p>
+<p class="note">Maquette : le texte intégral de l’article, avec ses photos, s’affichera ici. Il est repris automatiquement de WordPress, sans rien retaper.</p>${BB}
+<section class="bk"><h2>À lire aussi</h2><div class="g3">${rel.map(i=>T(i,'')).join('')}</div></section></article>${AS}</div></div>`};
+const FM=[["Leaderboard","728×90","Haut de page, ordinateur"],["Billboard","970×250","Entre deux blocs, ordinateur"],["Rectangle","300×250","Colonne de droite et mobile"],["Demi-page","300×600","Colonne collante, ordinateur"],["Mobile","320×100","Haut de page, mobile"],["Bannière collante","320×50","Bas d’écran mobile, fermable"],["Article partenaire","Sur mesure","Contenu sponsorisé signalé"]];
+const DOC=(t,b)=>PH(t)+`<div class="wrap"><div class="doc">${b}</div></div>`;
+const S={accueil:home,
+"a-propos":()=>DOC("À propos",`<p>Sports and Culture Network (SCN) est un site de promotion du sport et de la culture camerounaise.</p><h2>Nos rubriques</h2><p>News, Culture (cinéma, littérature, musique), Sport (basketball, football, tous les sports), Interview, Podcast, Lifestyle, Opinion et Events.</p><p class="note">Texte à compléter avec le client : la page « À propos » du site actuel n’a pas de contenu.</p>`),
+communaute:()=>DOC("Communauté",`<p>Suivez SCN et rejoignez la conversation.</p><div class="soc"><a href="https://www.facebook.com/share/1Cn17Kpoab/">Facebook<span>→</span></a><a href="https://www.instagram.com/sportsandculturenetwork">Instagram<span>→</span></a><a href="https://www.tiktok.com/@scn1170">TikTok<span>→</span></a><a href="https://whatsapp.com/channel/0029VaBLjZyJf05bKBdB1V0k">Chaîne WhatsApp<span>→</span></a></div>`),
+annoncer:()=>DOC("Annoncer sur SCN",`<p>Des emplacements pensés pour le mobile, signalés « Publicité » et sans gêne pour la lecture.</p><div class="fm">${FM.map(f=>`<div class="fc"><b>${f[0]}</b><span>${f[1]}</span><em>${f[2]}</em></div>`).join('')}</div><p style="margin-top:22px"><a class="bt dk" href="#contact">Demander les tarifs</a></p>`),
+contact:()=>DOC("Contact",`<p>Une question ? Écrivez-nous, nous répondons en général sous un jour ouvré.</p><form onsubmit="return false"><label>Nom<input></label><label>E-mail<input type="email"></label><label>Message<textarea rows="5"></textarea></label><button class="bt dk">Envoyer</button></form>`),
+terms:()=>DOC("Terms",`<p class="note">Projet de rédaction à faire valider : le site actuel affiche encore du texte d’exemple (Lorem ipsum).</p><h2>Acceptation</h2><p>En utilisant SCN, vous acceptez les présentes conditions.</p><h2>Éligibilité</h2><p>Le site est ouvert à toute personne en âge de consentir à ces conditions.</p><h2>Inscription</h2><p>Les informations fournies lors d’une inscription ou d’un commentaire doivent être exactes.</p><h2>Contenu</h2><p>Les articles, photos et vidéos de SCN sont protégés. Toute reproduction nécessite l’accord de la rédaction.</p>`),
+privacy:()=>DOC("Privacy",`<p class="note">Projet de rédaction à faire valider avant mise en ligne.</p><h2>Données collectées</h2><p>Données de navigation et informations envoyées via le formulaire de contact ou les commentaires.</p><h2>Cookies et publicité</h2><p>Des cookies peuvent servir à mesurer l’audience et à afficher des publicités.</p><h2>Vos droits</h2><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données via la page Contact.</p>`)};
+let n=0;
+function logo(c){const k=n++,o=L.map(l=>l.o).join('');
+let s=`<svg class="lg ${c}" viewBox="0 0 931 375" role="img" aria-label="SCN"><defs><clipPath id="c${k}"><path d="${o}"/></clipPath><linearGradient id="g${k}"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+L.forEach((l,i)=>{const d=[0,.35,1,.65][i],q=l.b?'b':'k';s+=`<path class="st ${q}" pathLength="1" d="${l.o}" style="--d:${d}s"/><path class="fl ${q}" d="${l.o}" style="--d:${d+.9}s"/>`});
+return s+`<path class="gl" d="${L.map(l=>l.g).join('')}"/><g clip-path="url(#c${k})"><rect class="sh" x="-260" y="-20" width="220" height="420" fill="url(#g${k})"/></g></svg>`}
+$('plg').innerHTML=logo('run');$('hlg').innerHTML=logo('hd sm');$('wm').innerHTML=`<svg viewBox="20 30 580 310" aria-hidden="true"><path class="s" pathLength="1" d="${L[0].o}"/><path class="c" pathLength="1" d="${L[1].o}"/></svg>`;
+const rr=e=>{e.classList.remove('run');void e.getBoundingClientRect();e.classList.add('run')};
+$('cg').innerHTML=["news","culture","sport","interview","podcast","lifestyle","opinion","events"].map(k=>`<a href="#${k}">${LAB[k]}</a>`).join('<i>–</i>');
+const tk=[0,1,2,3,4,5,6].map(i=>`<a href="#a${i}"><em>${D[i][0]}</em>${D[i][1]}</a>`).join('');$('tr').innerHTML=tk+tk;
+$('dt').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function route(){const h=(location.hash||'#accueil').slice(1),m=/^a(\d+)$/.exec(h);let c=[],x;
+if(m&&D[m[1]]){const d=D[m[1]],r=d[4].split(' ')[0];c=[[LAB[r],r],[d[1].length>30?d[1].slice(0,30)+'…':d[1]]];x=art(+m[1])}
+else if(LAB[h]){if(PA[h])c.push([LAB[PA[h]],PA[h]]);c.push([LAB[h]]);x=cat(h)}
+else if(S[h]&&h!=='accueil'){c=[[h==='a-propos'?'À propos':h[0].toUpperCase()+h.slice(1)]];x=S[h]()}
+else x=home();
+c=c.length?[['Accueil','accueil']].concat(c):[['Accueil']];
+$('cr').innerHTML=c.map((e,i)=>i<c.length-1?`<a href="#${e[1]}">${e[0]}</a><i>›</i>`:`<span>${e[0]}</span>`).join('');
+$('cr').style.display=c.length>1?'block':'none';$('pg').innerHTML=x;B.classList.toggle('home',!m&&!LAB[h]&&!(S[h]&&h!=='accueil'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+let done=0,seen=0;try{seen=sessionStorage.getItem('scn')}catch(e){}
+const go=()=>{if(done)return;done=1;B.classList.add('ready');try{sessionStorage.setItem('scn',1)}catch(e){}setTimeout(()=>{$('pl').style.display='none';rr($('hlg').firstChild)},1200)};
+if(seen){done=1;B.classList.add('ready');$('pl').style.display='none'}else setTimeout(go,4600);
+const mn=o=>{B.classList.toggle('mo',o);$('mb').setAttribute('aria-expanded',o);$('mn').setAttribute('aria-hidden',!o);$('mb').firstChild.textContent=o?'Fermer':'Menu';if(o)rr($('hlg').firstChild)};
+$('mb').onclick=()=>mn(!B.classList.contains('mo'));
+$('mn').addEventListener('click',e=>{if(e.target.closest('a'))mn(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')mn(false)});
+$('up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const sc=()=>{const m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(1,scrollY/m):0;$('rp').style.strokeDashoffset=132*(1-p);$('up').classList.toggle('on',scrollY>200)};addEventListener('scroll',sc,{passive:true});
+$('xs').onclick=()=>$('sm').remove();
+</script>
+</body>
+</html>
